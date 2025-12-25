@@ -1,0 +1,152 @@
+:root {
+    /* card colors */
+    --clr-teambuilder: hsl(0, 78%, 62%);
+    --clr-supervisor: hsl(180, 62%, 55%);
+    --clr-karma: hsl(34, 97%, 64%);
+    --clr-calculator: hsl(212, 86%, 64%);
+
+    /* font colors */
+    --clr-font-dark: hsl(234, 12%, 34%);
+    --clr-font-light: hsl(212, 6%, 44%);
+    --clr-white: hsl(0, 0%, 100%);
+
+    /* font family */
+    --ff-base: Poppins, sans-serif; 
+ 
+    /* font weight */    
+    --fw-light: 200;
+    --fw-regural: 400;
+    --fw-bold: 600;
+
+    /* font size */
+    --fs-base: 0.938rem;
+    --fs-title: 1.5rem;
+    --fs-card-title: 1.2rem;
+    --fs-card-info: 0.781rem;
+
+    --fs-title-desktop: 2.25rem;
+
+    /* padding */
+    --pad-header: 4rem 2rem;
+    --pad-cards: 0rem 2rem;
+    --pad-card: 2.25rem 2rem;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    justify-content: center;
+    font-family: var(--ff-base);
+}
+
+
+h1 {
+    text-align: center;
+    font-size: var(--fs-title);
+    font-weight: var(--fw-light);
+    color: var(--clr-font-dark);
+}
+
+strong {
+    font-weight: var(--fw-bold);
+}
+
+.intro {
+    text-align: center;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regural);
+    color: var(--clr-font-dark);
+}
+
+header {
+    max-width: 32rem;
+    padding: var(--pad-header);
+}
+
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--pad-cards);
+}
+
+.card {
+    max-width: 18.5rem;
+    height: auto;
+    padding: var(--pad-card);
+    margin-bottom: 2rem;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    border-top: 5px solid var(--clr-supervisor);
+}
+
+.card:nth-child(2) {
+    border-top: 5px solid var(--clr-teambuilder);
+}
+
+.card:nth-child(3) {
+    border-top: 5px solid var(--clr-karma);
+}
+
+.card:nth-child(4) {
+    border-top: 5px solid var(--clr-calculator);
+}
+
+.cardtitle {
+    margin: 0px 0px;
+    font-size: var(--fs-card-title);
+    font-weight: var(--fw-bold);
+    color: var(--clr-font-dark);
+}
+
+.cardinfo {
+    margin-bottom: 2rem;
+    font-size: var(--fs-card-info);
+    font-weight: var(--fw-regural);
+    color: var(--clr-font-light);
+}
+
+.cardimg {
+    float: right;
+}
+
+@media (min-width: 64rem) {
+    body {
+        place-items: center;
+    }
+
+    header {
+        width: 32rem;
+    }
+    
+    h1 {
+        font-size: var(--fs-title-desktop);
+    }
+
+    .cardinfo {
+        font-size: var(--fs-base);
+    }
+
+    .cards {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card--supervisor {
+        grid-row: 1 / 3;
+        align-self: center;
+    }
+
+    .card--calculator {
+        grid-column: 3;
+        grid-row: 1 / 3;
+        align-self: center;
+    }
+}
+
+
+    
+
